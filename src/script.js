@@ -7,12 +7,12 @@ document.querySelector('#phone-checkbox')
   .addEventListener('change', function() {
     if (this.checked) {
       phoneLabelSpan.style.display = 'inline'
-      phoneField.required = !isPhoneRequired
-      isPhoneRequired = !isPhoneRequired
+      phoneField.required = true
+      isPhoneRequired = true
     } else {
       phoneLabelSpan.style.display = 'none'
-      phoneField.required = !isPhoneRequired
-      isPhoneRequired = !isPhoneRequired
+      phoneField.required = false
+      isPhoneRequired = false
     }
   })
 
@@ -35,7 +35,7 @@ document.querySelector('button[type="submit"]')
     if (isPhoneRequired && !phoneField.value) {
       return showAndHideErrorMessage()
     }
-    if (!emailField.value.match(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/)) {
+    if (!emailField.value.match(/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/)) {
       return showAndHideErrorMessage()
     }
     firstNameField.value = ''
